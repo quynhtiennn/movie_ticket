@@ -22,13 +22,18 @@ public class CityController {
     }
 
     @PostMapping
-    public City createCity(@RequestBody City city) {
+    public City saveCity(@RequestBody City city) {
         return cityService.createCity(city);
     }
 
     @GetMapping("/{id}")
     public City getCity(@PathVariable Long id) {
         return cityService.getCityById(id);
+    }
+
+    @PutMapping("/{id}")
+    public City updateCity(@PathVariable Long id, @RequestBody City updatedCity) {
+        return cityService.updateCity(id, updatedCity);
     }
 
     @DeleteMapping("/{id}")

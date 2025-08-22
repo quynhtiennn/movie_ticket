@@ -19,13 +19,21 @@ public class CityService {
         return cityRepository.findAll();
     }
 
+    public City getCityById(Long id) {
+        return cityRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("City not found"));
+    }
+
     public City createCity(City city) {
         return cityRepository.save(city);
     }
 
-    public City getCityById(Long id) {
-        return cityRepository.findById(id)
+    public City updateCity(Long id, City city) {
+        City existingCity = cityRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("City not found"));
+
+        existingCity.setName(city.getName());
+        return cityRepository.save(existingCity);
     }
 
     public void deleteCity(Long id) {

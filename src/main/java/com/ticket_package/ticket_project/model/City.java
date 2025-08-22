@@ -3,6 +3,8 @@ package com.ticket_package.ticket_project.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -14,5 +16,8 @@ public class City {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+
+    @OneToMany(mappedBy = "city", cascade = CascadeType.ALL)
+    private List<Cinema> cinemas;
 
 }

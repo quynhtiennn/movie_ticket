@@ -2,6 +2,7 @@ package com.ticket_package.ticket_project.repository;
 
 import com.ticket_package.ticket_project.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
