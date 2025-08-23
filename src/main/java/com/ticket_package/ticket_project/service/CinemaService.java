@@ -36,6 +36,9 @@ public class CinemaService {
                 .orElseThrow(() -> new RuntimeException("Cinema not found"));
 
         existingCinema.setName(updatedCinema.getName());
+        existingCinema.setAddress(updatedCinema.getAddress());
+        existingCinema.setCity(updatedCinema.getCity());
+        existingCinema.setScreens(updatedCinema.getScreens());
 
         return cinemaRepository.save(existingCinema);
     }

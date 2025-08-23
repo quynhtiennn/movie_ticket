@@ -17,7 +17,7 @@ public class City {
     private Long id;
     private String name;
 
-    @OneToMany(mappedBy = "city", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "city", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Cinema> cinemas;
 
 }

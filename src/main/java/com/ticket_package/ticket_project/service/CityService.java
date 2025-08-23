@@ -1,5 +1,6 @@
 package com.ticket_package.ticket_project.service;
 
+import com.ticket_package.ticket_project.model.Cinema;
 import com.ticket_package.ticket_project.model.City;
 import com.ticket_package.ticket_project.repository.CityRepository;
 import org.springframework.stereotype.Service;
@@ -32,7 +33,11 @@ public class CityService {
         City existingCity = cityRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("City not found"));
 
+        for (Cinema cinema : existingCity.getCinemas()) {
+            cinema.setCity(city);
+        }
         existingCity.setName(city.getName());
+        existingCity.setCinemas(city.getCinemas());
         return cityRepository.save(existingCity);
     }
 
